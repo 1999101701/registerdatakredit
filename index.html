@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Registrasi Kredit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    body.bg-custom {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.14) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(249, 115, 22, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
+      display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 640px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+    .overflow-x-auto {
+      -webkit-overflow-scrolling: touch;
+    }
+    .menu-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 28px -10px rgba(15, 23, 42, 0.22);
+    }
+    .menu-card:active {
+      transform: scale(0.98);
+    }
+    .menu-card::before,
+    .menu-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .menu-card::before {
+      width: 140px;
+      height: 140px;
+      top: -36px;
+      right: -36px;
+    }
+    .menu-card::after {
+      width: 110px;
+      height: 110px;
+      top: 24px;
+      right: -46px;
+    }
+  </style>
+</head>
+<body class="bg-custom text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 py-4 sm:px-6 sm:py-8 flex flex-col justify-center">
+
+    <!-- Halaman Utama: Logo Nusamba, Judul & 3 Kartu Menu -->
+    <section id="view-home" class="page-view w-full">
+      <div class="bg-white/85 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-white/80 shadow-xl shadow-slate-200/60 p-4 sm:p-10 space-y-6 sm:space-y-8">
+
+        <!-- Header Judul & Logo Nusamba -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-slate-200/70">
+          <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-200/90 p-2 flex items-center justify-center shadow-xs shrink-0">
+              <img id="logoNusambaImg" alt="Logo Nusamba" class="max-h-full max-w-full object-contain hidden" />
+              <div id="logoNusambaFallback" class="w-full h-full rounded-xl bg-gradient-to-br from-emerald-500 to-blue-700 text-white flex flex-col items-center justify-center leading-none">
+                <span class="text-[10px] font-bold tracking-wider uppercase opacity-90">LOGO</span>
+                <span class="text-xs font-extrabold tracking-tight mt-0.5">NUSAMBA</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-blue-700">PT. BPR Bank Nusamba Balinusra</div>
+              <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mt-0.5">Sistem Registrasi Kredit</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Input register, monitoring data register, dan simulasi angsuran kredit.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Kartu Menu Utama -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+
+          <!-- Kartu 1: Input Register (Hijau Emerald) -->
+          <button type="button" onclick="switchPage('input')"
+            class="menu-card w-full text-left rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-emerald-400 to-teal-600 text-white shadow-md cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-300">
+            <div class="relative z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-emerald-600 flex items-center justify-center shadow-sm mb-6 sm:mb-10">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+            <div class="relative z-10 text-xs sm:text-sm font-medium text-white/90">Menu 01</div>
+            <div class="relative z-10 text-lg sm:text-xl font-bold tracking-tight mt-0.5">1. Input Register</div>
+            <div class="relative z-10 text-xs text-white/85 mt-1">Catat pengajuan kredit nasabah baru</div>
+          </button>
+
+          <!-- Kartu 2: Data Register (Biru Royal) -->
+          <button type="button" onclick="switchPage('data')"
+            class="menu-card w-full text-left rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-md cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-300">
+            <div class="relative z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-sm mb-6 sm:mb-10">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div class="relative z-10 text-xs sm:text-sm font-medium text-white/90">Menu 02</div>
+            <div class="relative z-10 text-lg sm:text-xl font-bold tracking-tight mt-0.5">2. Data Register</div>
+            <div class="relative z-10 text-xs text-white/85 mt-1">Pantau berkas, status & rekap plafon</div>
+          </button>
+
+          <!-- Kartu 3: Simulasi Kredit (Coral / Amber-Orange) -->
+          <button type="button" onclick="switchPage('simulasi')"
+            class="menu-card w-full text-left rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-orange-400 to-rose-500 text-white shadow-md cursor-pointer focus:outline-none focus:ring-4 focus:ring-orange-300 sm:col-span-2 lg:col-span-1">
+            <div class="relative z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-rose-500 flex items-center justify-center shadow-sm mb-6 sm:mb-10">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="relative z-10 text-xs sm:text-sm font-medium text-white/90">Menu 03</div>
+            <div class="relative z-10 text-lg sm:text-xl font-bold tracking-tight mt-0.5">3. Simulasi Kredit</div>
+            <div class="relative z-10 text-xs text-white/85 mt-1">Hitung angsuran Flat & Anuitas</div>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman 01: Input Register -->
+    <section id="view-input" class="page-view">
+      <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="relative overflow-hidden px-4 py-5 sm:px-6 sm:py-6 bg-gradient-to-br from-emerald-400 to-teal-600 text-white">
+          <div class="pointer-events-none absolute -top-9 -right-9 w-36 h-36 rounded-full bg-white/15"></div>
+          <div class="pointer-events-none absolute top-6 -right-12 w-28 h-28 rounded-full bg-white/15"></div>
+
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+            <div class="flex items-center gap-3 sm:gap-4">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-emerald-600 flex items-center justify-center shadow-sm shrink-0">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white/85">Menu 01 • Formulir Pengajuan</div>
+                <h1 class="text-lg sm:text-2xl font-bold tracking-tight">Input Register Permohonan Kredit</h1>
+                <p class="text-xs sm:text-sm text-white/85 mt-0.5">Input data sesuai 16 kolom register ke Google Sheets.</p>
+              </div>
+            </div>
+
+            <button type="button" onclick="switchPage('home')"
+              class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-sm border border-white/25 transition cursor-pointer">
+              ← Menu Utama
+            </button>
+          </div>
+        </div>
+
+        <form id="formRegister" onsubmit="submitRegister(event)" class="p-4 sm:p-8 space-y-5 sm:space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="inpTgl" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">TGL</label>
+              <input id="inpTgl" type="date" required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
+            </div>
+            <div>
+              <label for="inpNama" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">NAMA</label>
+              <input id="inpNama" type="text" placeholder="Nama nasabah" required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
+            </div>
+            <div>
+              <label for="inpAlamat" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">ALAMAT</label>
+              <input id="inpAlamat" type="text" placeholder="Alamat lengkap"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="inpJaminan" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">JAMINAN</label>
+              <input id="inpJaminan" type="text" placeholder="SHM / BPKB / Deposito / SK"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
+            </div>
+            <div>
+              <label for="inpJenisKredit" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">JENIS KREDIT</label>
+              <select id="inpJenisKredit" required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition">
+                <option value="" disabled selected>Pilih Jenis Kredit</option>
+                <option value="INVESTASI">INVESTASI</option>
+                <option value="MODAL KERJA">MODAL KERJA</option>
+                <option value="KONSUMSI">KONSUMSI</option>
+              </select>
+            </div>
+            <div>
+              <label for="inpAo" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">AO</label>
+              <select id="inpAo" required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition">
+                <option value="" disabled selected>Pilih AO</option>
+                <option value="Karnila Yoginingsih, SE">Karnila Yoginingsih, SE</option>
+                <option value="Komang Agus Sudarma,SE">Komang Agus Sudarma,SE</option>
+                <option value="Malinda Apriliana,SM">Malinda Apriliana,SM</option>
+                <option value="Ni Komang Ayu Sri Sila, SE">Ni Komang Ayu Sri Sila, SE</option>
+                <option value="I Kadek Sri Jaya Buana">I Kadek Sri Jaya Buana</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="inpKontribusi" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">KONTRIBUSI</label>
+              <input id="inpKontribusi" type="text" placeholder="Kontribusi"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
+            </div>
+            <div>
+              <label for="inpPusat" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">PUSAT</label>
+              <select id="inpPusat" required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition">
+                <option value="" disabled selected>Pilih Pusat</option>
+                <option value="KUBUTAMBAHAN">KUBUTAMBAHAN</option>
+                <option value="TEJAKULA">TEJAKULA</option>
+                <option value="SINGARAJA">SINGARAJA</option>
+                <option value="PANCASARI">PANCASARI</option>
+              </select>
+            </div>
+            <div>
+              <label for="inpSumber" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">SUMBER</label>
+              <select id="inpSumber" required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition">
+                <option value="" disabled selected>Pilih Sumber</option>
+                <option value="BARU">BARU</option>
+                <option value="EXSISTING">EXSISTING</option>
+                <option value="LAMA LUNAS">LAMA LUNAS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="inpFlapond" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">FLAPOND (Rp)</label>
+              <input id="inpFlapond" type="text" inputmode="numeric" placeholder="0"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
+            </div>
+            <div>
+              <label for="inpBakiDebet" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">BAKI DEBET (Rp)</label>
+              <input id="inpBakiDebet" type="text" inputmode="numeric" placeholder="0"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
+            </div>
+            <div>
+              <label for="inpTopUp" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">TOP UP (Rp)</label>
+              <input id="inpTopUp" type="text" inputmode="numeric" placeholder="0"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label for="inpKet" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">KET</label>
+              <select id="inpKet" required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition">
+                <option value="" disabled selected>Pilih Ket</option>
+                <option value="ACC">ACC</option>
+                <option value="BATAL">BATAL</option>
+                <option value="PROSES">PROSES</option>
+                <option value="TOLAK">TOLAK</option>
+              </select>
+            </div>
+            <div>
+              <label for="inpAlasan" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">ALASAN</label>
+              <input id="inpAlasan" type="text" placeholder="Alasan"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
+            </div>
+            <div>
+              <label for="inpSumberInfo" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">SUMBER INFO</label>
+              <select id="inpSumberInfo" required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition">
+                <option value="" disabled selected>Pilih Sumber Info</option>
+                <option value="EXSISTING">EXSISTING</option>
+                <option value="INFO TEMAN">INFO TEMAN</option>
+                <option value="PEMASARAN">PEMASARAN</option>
+                <option value="PENAWARAN">PENAWARAN</option>
+              </select>
+            </div>
+            <div>
+              <label for="inpTglDroping" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">TGL DROPING</label>
+              <input id="inpTglDroping" type="date"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
+            <button type="submit" id="btnSimpanRegister"
+              class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+              Simpan Register Kredit
+            </button>
+            <button type="button" onclick="previewKeSimulasi()"
+              class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-sm font-semibold transition cursor-pointer">
+              Hitung di Simulasi Dulu
+            </button>
+            <button type="reset"
+              class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition cursor-pointer">
+              Reset Form
+            </button>
+          </div>
+
+          <div id="inputAlert" class="hidden rounded-2xl px-4 py-3 text-sm font-medium"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Halaman 02: Data Register -->
+    <section id="view-data" class="page-view space-y-4">
+      <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="relative overflow-hidden px-4 py-4 sm:px-6 sm:py-5 bg-gradient-to-br from-blue-500 to-indigo-600 text-white">
+          <div class="pointer-events-none absolute -top-9 -right-9 w-36 h-36 rounded-full bg-white/15"></div>
+          <div class="pointer-events-none absolute top-6 -right-12 w-28 h-28 rounded-full bg-white/15"></div>
+
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-sm shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-white/85">Menu 02 • Rekap & Monitoring</div>
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight">Data Register Permohonan Kredit</h1>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 self-start sm:self-center">
+              <button type="button" onclick="switchPage('home')"
+                class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-sm border border-white/25 transition cursor-pointer">
+                ← Menu Utama
+              </button>
+              <button type="button" onclick="loadRegisterData()"
+                class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-sm border border-white/25 transition cursor-pointer">
+                Refresh
+              </button>
+              <button type="button" onclick="exportRegisterCsv()"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-blue-700 text-xs font-semibold shadow-sm transition cursor-pointer">
+                Export CSV
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 sm:px-6 py-3 bg-slate-50/70 border-b border-slate-100">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="bg-white rounded-2xl border border-slate-200/90 px-4 py-2.5 sm:py-3 shadow-2xs">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">TOTAL DATA REGISTER</div>
+              <div id="statTotalData" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 tabular-nums">0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/90 px-4 py-2.5 sm:py-3 shadow-2xs">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">TOTAL FLAPOND</div>
+              <div id="statTotalFlapond" class="text-lg sm:text-xl font-bold text-blue-700 mt-0.5 tabular-nums">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/90 px-4 py-2.5 sm:py-3 shadow-2xs">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">TOTAL BAKI DEBET & TOP UP</div>
+              <div id="statTotalBakiTopup" class="text-sm sm:text-base font-bold text-slate-900 mt-1 tabular-nums">Rp 0 / Rp 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-3.5">
+          <!-- Tombol "Filter" Khusus Mode Mobile -->
+          <div class="flex sm:hidden items-center justify-between gap-2">
+            <button type="button" onclick="toggleMobileFilter()"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              </svg>
+              <span>Filter</span>
+              <span id="mobileFilterBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-white text-blue-700">0</span>
+            </button>
+            <button type="button" onclick="resetAllFilters()"
+              class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+              Reset
+            </button>
+          </div>
+
+          <!-- Panel Filter -->
+          <div id="filterPanel" class="hidden sm:block rounded-2xl bg-slate-50/90 border border-slate-200/80 p-2.5 sm:p-3 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              <div>
+                <label for="filterSearch" class="sr-only">Pencarian</label>
+                <input id="filterSearch" type="text" placeholder="Cari NAMA, ALAMAT, JAMINAN, AO, KET..." oninput="onFilterChange()"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none transition" />
+              </div>
+              <div>
+                <label for="filterJenis" class="sr-only">Filter JENIS KREDIT</label>
+                <select id="filterJenis" onchange="onFilterChange()"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none transition">
+                  <option value="">Semua Jenis Kredit</option>
+                </select>
+              </div>
+              <div>
+                <label for="filterPusat" class="sr-only">Filter PUSAT</label>
+                <select id="filterPusat" onchange="onFilterChange()"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none transition">
+                  <option value="">Semua Pusat</option>
+                </select>
+              </div>
+              <div>
+                <label for="filterTglField" class="sr-only">Acuan Kolom Tanggal</label>
+                <select id="filterTglField" onchange="onFilterChange()"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none transition">
+                  <option value="tgl">Tanggal: TGL Register</option>
+                  <option value="tglDroping">Tanggal: TGL DROPING</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-medium text-slate-500 shrink-0">Dari:</span>
+                <input id="filterTglDari" type="date" onchange="onFilterChange()" title="Dari Tanggal"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none transition" />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-medium text-slate-500 shrink-0">Sampai:</span>
+                <input id="filterTglSampai" type="date" onchange="onFilterChange()" title="Sampai Tanggal"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none transition" />
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="resetAllFilters()"
+                  class="w-full px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold transition cursor-pointer">
+                  Reset Filter
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+            <span>Geser tabel ke kanan untuk melihat seluruh kolom.</span>
+            <div class="flex items-center gap-1.5">
+              <label for="pageSizeSelect" class="font-medium text-slate-600">Baris:</label>
+              <select id="pageSizeSelect" onchange="onPageSizeChange()"
+                class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none transition">
+                <option value="10" selected>10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto max-h-[540px] overflow-y-auto rounded-2xl border border-slate-200">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider sticky top-0 z-10">
+                <tr>
+                  <th class="px-3.5 py-2.5 text-center font-semibold">NO</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">TGL</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">NAMA</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">ALAMAT</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">JAMINAN</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">JENIS KREDIT</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">AO</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">KONTRIBUSI</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">PUSAT</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">SUMBER</th>
+                  <th class="px-3.5 py-2.5 text-right font-semibold">FLAPOND</th>
+                  <th class="px-3.5 py-2.5 text-right font-semibold">BAKI DEBET</th>
+                  <th class="px-3.5 py-2.5 text-right font-semibold">TOP UP</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">KET</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">ALASAN</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">SUMBER INFO</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">TGL DROPING</th>
+                  <th class="px-3.5 py-2.5 text-center font-semibold">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="registerTableBody" class="divide-y divide-slate-100 bg-white">
+                <tr><td colspan="18" class="px-4 py-8 text-center text-slate-400">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="paginationBar" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-0.5">
+            <div id="paginationInfo" class="text-xs text-slate-500 tabular-nums">Menampilkan 0 data</div>
+            <div id="paginationControls" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman 03: Simulasi Kredit -->
+    <section id="view-simulasi" class="page-view space-y-5">
+      <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="relative overflow-hidden px-4 py-5 sm:px-6 sm:py-6 bg-gradient-to-br from-orange-400 to-rose-500 text-white">
+          <div class="pointer-events-none absolute -top-9 -right-9 w-36 h-36 rounded-full bg-white/15"></div>
+          <div class="pointer-events-none absolute top-6 -right-12 w-28 h-28 rounded-full bg-white/15"></div>
+
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+            <div class="flex items-center gap-3 sm:gap-4">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-rose-500 flex items-center justify-center shadow-sm shrink-0">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white/85">Menu 03 • Kalkulator Angsuran</div>
+                <h1 class="text-lg sm:text-2xl font-bold tracking-tight">Simulasi Angsuran Kredit</h1>
+                <p class="text-xs sm:text-sm text-white/85 mt-0.5">Hitung estimasi cicilan per bulan dan jadwal amortisasi (Flat maupun Anuitas).</p>
+              </div>
+            </div>
+
+            <button type="button" onclick="switchPage('home')"
+              class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-sm border border-white/25 transition cursor-pointer">
+              ← Menu Utama
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-8 space-y-5 sm:space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            <div>
+              <label for="simPlafon" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">Plafon Kredit (Rp)</label>
+              <input id="simPlafon" type="text" inputmode="numeric" value="50.000.000"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 outline-none transition" />
+            </div>
+            <div>
+              <label for="simTenor" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">Tenor (Bulan)</label>
+              <input id="simTenor" type="number" min="1" max="240" value="24"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 outline-none transition" />
+            </div>
+            <div>
+              <label for="simBunga" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">Bunga (% / Tahun)</label>
+              <input id="simBunga" type="number" step="0.01" min="0" max="100" value="22.2"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 outline-none transition" />
+            </div>
+            <div>
+              <label for="simSkema" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">Skema Bunga</label>
+              <select id="simSkema"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 outline-none transition">
+                <option value="Anuitas" selected>Anuitas (Efektif)</option>
+                <option value="Flat">Flat</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" onclick="hitungSimulasi()"
+              class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-gradient-to-r from-orange-400 to-rose-500 hover:from-orange-500 hover:to-rose-600 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+              Hitung Simulasi
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+            <div class="rounded-2xl bg-rose-50/80 border border-rose-200/80 p-4 sm:p-5">
+              <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-rose-700">Estimasi Angsuran / Bulan</div>
+              <div id="simOutAngsuran" class="text-xl sm:text-2xl font-bold text-rose-950 mt-1 tabular-nums">Rp 0</div>
+            </div>
+            <div class="rounded-2xl bg-amber-50/80 border border-amber-200/80 p-4 sm:p-5">
+              <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-amber-800">Total Bunga Selama Tenor</div>
+              <div id="simOutBunga" class="text-xl sm:text-2xl font-bold text-amber-950 mt-1 tabular-nums">Rp 0</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5">
+              <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-600">Total Pengembalian</div>
+              <div id="simOutTotal" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 tabular-nums">Rp 0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Jadwal Angsuran Bulanan</h2>
+          <span class="text-[11px] sm:text-xs text-slate-400">Geser ke kanan jika di layar sempit</span>
+        </div>
+        <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider sticky top-0 z-10">
+              <tr>
+                <th class="px-3.5 py-3 text-left font-semibold">Bulan</th>
+                <th class="px-3.5 py-3 text-right font-semibold">Pokok</th>
+                <th class="px-3.5 py-3 text-right font-semibold">Bunga</th>
+                <th class="px-3.5 py-3 text-right font-semibold">Total Angsuran</th>
+                <th class="px-3.5 py-3 text-right font-semibold">Sisa Baki Debet</th>
+              </tr>
+            </thead>
+            <tbody id="simTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="appFooter" class="hidden border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+    Sistem Registrasi Kredit • Terintegrasi dengan Google Sheets & Google Apps Script API
+  </footer>
+
+  <script>
+    /**
+     * Isi API_ENDPOINT_URL dengan URL Web App Google Apps Script (/exec).
+     * Isi API_KEY jika Anda mengisi konstanta API_KEY yang sama di Code.gs.
+     */
+    const API_ENDPOINT_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec';
+    const API_KEY = '';
+
+    /**
+     * Isi LOGO_NUSAMBA_URL dengan link Google Drive (/file/d/ID/view...),
+     * link gambar langsung (PNG/JPG/SVG), atau base64 data URL.
+     */
+    const LOGO_NUSAMBA_URL = 'https://drive.google.com/file/d/1vSeZyQMiBeI6ozpR_RtnVm7hdYQuz_rZ/view?usp=drive_link';
+
+    let REGISTER_CACHE = [];
+    let FILTERED_CACHE = [];
+    let CURRENT_PAGE = 1;
+    let PAGE_SIZE = 10;
+    let MOBILE_FILTER_OPEN = false;
+
+    function resolveDriveImageUrl_(url) {
+      const clean = String(url || '').trim();
+      if (!clean) return '';
+
+      const matchFileD = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (matchFileD && matchFileD[1]) {
+        return 'https://lh3.googleusercontent.com/d/' + matchFileD[1];
+      }
+
+      const matchIdParam = clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (matchIdParam && matchIdParam[1]) {
+        return 'https://lh3.googleusercontent.com/d/' + matchIdParam[1];
+      }
+
+      return clean;
+    }
+
+    function initLogoNusamba() {
+      const imgEl = document.getElementById('logoNusambaImg');
+      const fallbackEl = document.getElementById('logoNusambaFallback');
+      if (!imgEl || !fallbackEl) return;
+
+      const resolvedUrl = resolveDriveImageUrl_(LOGO_NUSAMBA_URL);
+      if (!resolvedUrl) {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+        return;
+      }
+
+      imgEl.onload = () => {
+        fallbackEl.classList.add('hidden');
+        imgEl.classList.remove('hidden');
+      };
+      imgEl.onerror = () => {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+      };
+      imgEl.src = resolvedUrl;
+    }
+
+    function formatRibuan(angka) {
+      const num = Math.round(Number(angka) || 0);
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function parseRibuan(str) {
+      const cleaned = String(str || '').replace(/[^\d]/g, '');
+      return Number(cleaned || 0);
+    }
+
+    function bindCurrencyInput(el) {
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const val = parseRibuan(el.value);
+        el.value = val ? formatRibuan(val) : '';
+      });
+    }
+
+    function ensureApiConfigured_() {
+      if (!API_ENDPOINT_URL || API_ENDPOINT_URL.includes('GANTI_DENGAN_DEPLOYMENT_ID_ANDA')) {
+        throw new Error('API_ENDPOINT_URL belum diisi dengan URL Web App Google Apps Script.');
+      }
+    }
+
+    async function apiGetRegisterList() {
+      ensureApiConfigured_();
+      const url = new URL(API_ENDPOINT_URL);
+      url.searchParams.set('action', 'list');
+      if (API_KEY) url.searchParams.set('key', API_KEY);
+
+      const resp = await fetch(url.toString(), { method: 'GET' });
+      const json = await resp.json();
+      if (!json || json.ok === false) {
+        throw new Error((json && json.message) || 'Gagal mengambil data dari server.');
+      }
+      return Array.isArray(json.data) ? json.data : [];
+    }
+
+    async function apiSaveRegister(payload) {
+      ensureApiConfigured_();
+      const resp = await fetch(API_ENDPOINT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'create',
+          key: API_KEY,
+          payload: payload
+        })
+      });
+      const json = await resp.json();
+      if (!json || json.ok === false) {
+        throw new Error((json && json.message) || 'Gagal menyimpan data ke server.');
+      }
+      return json;
+    }
+
+    function switchPage(page) {
+      const valid = ['home', 'input', 'data', 'simulasi'];
+      const target = valid.includes(page) ? page : 'home';
+
+      const isHome = target === 'home';
+      const footerEl = document.getElementById('appFooter');
+      const mainEl = document.querySelector('main');
+
+      if (footerEl) footerEl.classList.toggle('hidden', isHome);
+      if (mainEl) {
+        mainEl.classList.toggle('justify-center', isHome);
+        mainEl.classList.toggle('justify-start', !isHome);
+      }
+
+      document.querySelectorAll('.page-view').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === 'view-' + target);
+      });
+
+      if (target === 'data') {
+        loadRegisterData();
+      }
+      if (target === 'simulasi') {
+        hitungSimulasi();
+      }
+    }
+
+    function kirimKeSimulasi(data) {
+      if (!data) return;
+      document.getElementById('simPlafon').value = formatRibuan(data.plafon);
+      document.getElementById('simTenor').value = data.tenor || 12;
+      document.getElementById('simBunga').value = data.bunga || 22.2;
+      document.getElementById('simSkema').value = data.skemaBunga || 'Anuitas';
+      switchPage('simulasi');
+    }
+
+    function getFormPayload() {
+      return {
+        tgl: document.getElementById('inpTgl').value,
+        nama: document.getElementById('inpNama').value,
+        alamat: document.getElementById('inpAlamat').value,
+        jaminan: document.getElementById('inpJaminan').value,
+        jenisKredit: document.getElementById('inpJenisKredit').value,
+        ao: document.getElementById('inpAo').value,
+        kontribusi: document.getElementById('inpKontribusi').value,
+        pusat: document.getElementById('inpPusat').value,
+        sumber: document.getElementById('inpSumber').value,
+        flapond: parseRibuan(document.getElementById('inpFlapond').value),
+        bakiDebet: parseRibuan(document.getElementById('inpBakiDebet').value),
+        topUp: parseRibuan(document.getElementById('inpTopUp').value),
+        ket: document.getElementById('inpKet').value,
+        alasan: document.getElementById('inpAlasan').value,
+        sumberInfo: document.getElementById('inpSumberInfo').value,
+        tglDroping: document.getElementById('inpTglDroping').value
+      };
+    }
+
+    function previewKeSimulasi() {
+      const data = getFormPayload();
+      kirimKeSimulasi({
+        plafon: data.flapond || 50000000,
+        tenor: 24,
+        bunga: 22.2,
+        skemaBunga: 'Anuitas'
+      });
+    }
+
+    async function submitRegister(e) {
+      e.preventDefault();
+      const alertEl = document.getElementById('inputAlert');
+      const btn = document.getElementById('btnSimpanRegister');
+      const payload = getFormPayload();
+
+      alertEl.className = 'hidden rounded-2xl px-4 py-3 text-sm font-medium';
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await apiSaveRegister(payload);
+        alertEl.className = 'rounded-2xl px-4 py-3 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+        alertEl.textContent = res.message || 'Data register berhasil disimpan.';
+        document.getElementById('formRegister').reset();
+        document.getElementById('inpTgl').value = new Date().toISOString().split('T')[0];
+      } catch (err) {
+        alertEl.className = 'rounded-2xl px-4 py-3 text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200';
+        alertEl.textContent = err && err.message ? err.message : 'Gagal menyimpan register.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Register Kredit';
+      }
+    }
+
+    function isExcludedFromNominalTotal_(item) {
+      const ketNorm = String((item && item.ket) || '').trim().toUpperCase();
+      return ketNorm === 'BATAL' || ketNorm === 'TOLAK';
+    }
+
+    function toggleMobileFilter() {
+      MOBILE_FILTER_OPEN = !MOBILE_FILTER_OPEN;
+      const panel = document.getElementById('filterPanel');
+      if (!panel) return;
+      panel.classList.toggle('hidden', !MOBILE_FILTER_OPEN);
+    }
+
+    function updateMobileFilterBadge() {
+      const badge = document.getElementById('mobileFilterBadge');
+      if (!badge) return;
+
+      const q = (document.getElementById('filterSearch').value || '').trim();
+      const fJenis = document.getElementById('filterJenis').value;
+      const fPusat = document.getElementById('filterPusat').value;
+      const tglDari = document.getElementById('filterTglDari').value;
+      const tglSampai = document.getElementById('filterTglSampai').value;
+
+      let activeCount = 0;
+      if (q) activeCount++;
+      if (fJenis) activeCount++;
+      if (fPusat) activeCount++;
+      if (tglDari || tglSampai) activeCount++;
+
+      if (activeCount > 0) {
+        badge.textContent = activeCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function populateDynamicFilters() {
+      const jenisSel = document.getElementById('filterJenis');
+      const pusatSel = document.getElementById('filterPusat');
+      const prevJenis = jenisSel.value;
+      const prevPusat = pusatSel.value;
+
+      const jenisSet = [...new Set(REGISTER_CACHE.map(r => (r.jenisKredit || '').trim()).filter(Boolean))].sort();
+      const pusatSet = [...new Set(REGISTER_CACHE.map(r => (r.pusat || '').trim()).filter(Boolean))].sort();
+
+      jenisSel.innerHTML = '<option value="">Semua Jenis Kredit</option>' +
+        jenisSet.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+      pusatSel.innerHTML = '<option value="">Semua Pusat</option>' +
+        pusatSet.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+
+      if (jenisSet.includes(prevJenis)) jenisSel.value = prevJenis;
+      if (pusatSet.includes(prevPusat)) pusatSel.value = prevPusat;
+    }
+
+    async function loadRegisterData() {
+      const tbody = document.getElementById('registerTableBody');
+      tbody.innerHTML = '<tr><td colspan="18" class="px-4 py-8 text-center text-slate-400">Memuat data dari Google Sheets...</td></tr>';
+
+      try {
+        const rows = await apiGetRegisterList();
+        REGISTER_CACHE = rows;
+        CURRENT_PAGE = 1;
+        populateDynamicFilters();
+        renderRegisterTable();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="18" class="px-4 py-8 text-center text-rose-600">Gagal memuat data: ${escapeHtml(err && err.message ? err.message : err)}</td></tr>`;
+      }
+    }
+
+    function normalizeDateStr(val) {
+      const raw = String(val || '').trim();
+      if (!raw) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+      const m1 = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (m1) {
+        const dd = m1[1].padStart(2, '0');
+        const mm = m1[2].padStart(2, '0');
+        return `${m1[3]}-${mm}-${dd}`;
+      }
+      const parsed = new Date(raw);
+      if (!isNaN(parsed.getTime())) {
+        const yyyy = parsed.getFullYear();
+        const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+        const dd = String(parsed.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return '';
+    }
+
+    function onFilterChange() {
+      CURRENT_PAGE = 1;
+      updateMobileFilterBadge();
+      renderRegisterTable();
+    }
+
+    function onPageSizeChange() {
+      PAGE_SIZE = Math.max(1, Number(document.getElementById('pageSizeSelect').value || 10));
+      CURRENT_PAGE = 1;
+      renderRegisterTable();
+    }
+
+    function goToPage(page) {
+      const totalPages = Math.max(1, Math.ceil(FILTERED_CACHE.length / PAGE_SIZE));
+      CURRENT_PAGE = Math.min(Math.max(1, page), totalPages);
+      renderRegisterTable();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('filterSearch').value = '';
+      document.getElementById('filterJenis').value = '';
+      document.getElementById('filterPusat').value = '';
+      document.getElementById('filterTglField').value = 'tgl';
+      document.getElementById('filterTglDari').value = '';
+      document.getElementById('filterTglSampai').value = '';
+      CURRENT_PAGE = 1;
+      updateMobileFilterBadge();
+      renderRegisterTable();
+    }
+
+    function renderRegisterTable() {
+      const q = (document.getElementById('filterSearch').value || '').toLowerCase().trim();
+      const fJenis = document.getElementById('filterJenis').value;
+      const fPusat = document.getElementById('filterPusat').value;
+      const tglField = document.getElementById('filterTglField').value || 'tgl';
+      const tglDari = document.getElementById('filterTglDari').value;
+      const tglSampai = document.getElementById('filterTglSampai').value;
+
+      FILTERED_CACHE = REGISTER_CACHE.filter((item) => {
+        const matchJenis = !fJenis || item.jenisKredit === fJenis;
+        const matchPusat = !fPusat || item.pusat === fPusat;
+
+        const itemDateNorm = normalizeDateStr(item[tglField]);
+        const matchDari = !tglDari || (itemDateNorm && itemDateNorm >= tglDari);
+        const matchSampai = !tglSampai || (itemDateNorm && itemDateNorm <= tglSampai);
+
+        const hay = [
+          item.tgl, item.nama, item.alamat, item.jaminan, item.jenisKredit,
+          item.ao, item.kontribusi, item.pusat, item.sumber, item.ket,
+          item.alasan, item.sumberInfo, item.tglDroping
+        ].join(' ').toLowerCase();
+        const matchQuery = !q || hay.includes(q);
+
+        return matchJenis && matchPusat && matchDari && matchSampai && matchQuery;
+      });
+
+      const nominalItems = FILTERED_CACHE.filter((cur) => !isExcludedFromNominalTotal_(cur));
+      const totalFlapond = nominalItems.reduce((acc, cur) => acc + (Number(cur.flapond) || 0), 0);
+      const totalBaki = nominalItems.reduce((acc, cur) => acc + (Number(cur.bakiDebet) || 0), 0);
+      const totalTopup = nominalItems.reduce((acc, cur) => acc + (Number(cur.topUp) || 0), 0);
+
+      document.getElementById('statTotalData').textContent = FILTERED_CACHE.length;
+      document.getElementById('statTotalFlapond').textContent = 'Rp ' + formatRibuan(totalFlapond);
+      document.getElementById('statTotalBakiTopup').textContent = 'Rp ' + formatRibuan(totalBaki) + ' / Rp ' + formatRibuan(totalTopup);
+
+      const tbody = document.getElementById('registerTableBody');
+      const infoEl = document.getElementById('paginationInfo');
+      const ctrlEl = document.getElementById('paginationControls');
+
+      if (FILTERED_CACHE.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="18" class="px-4 py-8 text-center text-slate-400">Belum ada data register yang sesuai filter.</td></tr>';
+        infoEl.textContent = 'Menampilkan 0 data';
+        ctrlEl.innerHTML = '';
+        return;
+      }
+
+      const totalItems = FILTERED_CACHE.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+      if (CURRENT_PAGE > totalPages) CURRENT_PAGE = totalPages;
+
+      const startIdx = (CURRENT_PAGE - 1) * PAGE_SIZE;
+      const endIdx = Math.min(startIdx + PAGE_SIZE, totalItems);
+      const pageRows = FILTERED_CACHE.slice(startIdx, endIdx);
+
+      tbody.innerHTML = pageRows.map((item, i) => {
+        const noUrut = startIdx + i + 1;
+        const globalIdx = startIdx + i;
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="px-3.5 py-2.5 text-center font-medium text-slate-500 tabular-nums whitespace-nowrap">${noUrut}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.tgl)}</td>
+            <td class="px-3.5 py-2.5 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(item.nama)}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.alamat)}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.jaminan)}</td>
+            <td class="px-3.5 py-2.5 text-slate-700 whitespace-nowrap">${escapeHtml(item.jenisKredit)}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.ao)}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.kontribusi)}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.pusat)}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.sumber)}</td>
+            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 tabular-nums whitespace-nowrap">${formatRibuan(item.flapond)}</td>
+            <td class="px-3.5 py-2.5 text-right text-slate-700 tabular-nums whitespace-nowrap">${formatRibuan(item.bakiDebet)}</td>
+            <td class="px-3.5 py-2.5 text-right text-slate-700 tabular-nums whitespace-nowrap">${formatRibuan(item.topUp)}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.ket)}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.alasan)}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.sumberInfo)}</td>
+            <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.tglDroping)}</td>
+            <td class="px-3.5 py-2.5 text-center whitespace-nowrap">
+              <button type="button" onclick="simulasiDariBaris(${globalIdx})"
+                class="px-3 py-1 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition cursor-pointer">
+                Simulasi
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      infoEl.textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} data (Halaman ${CURRENT_PAGE} dari ${totalPages})`;
+
+      const pageNumbers = [];
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || (p >= CURRENT_PAGE - 1 && p <= CURRENT_PAGE + 1)) {
+          pageNumbers.push(p);
+        } else if (pageNumbers[pageNumbers.length - 1] !== '...') {
+          pageNumbers.push('...');
+        }
+      }
+
+      const prevDisabled = CURRENT_PAGE <= 1;
+      const nextDisabled = CURRENT_PAGE >= totalPages;
+
+      let buttonsHtml = `
+        <button type="button" ${prevDisabled ? 'disabled' : ''} onclick="goToPage(${CURRENT_PAGE - 1})"
+          class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${prevDisabled ? 'border-slate-200 text-slate-300 bg-slate-50 cursor-not-allowed' : 'border-slate-300 text-slate-700 bg-white hover:bg-slate-50 cursor-pointer'}">
+          ← Prev
+        </button>
+      `;
+
+      pageNumbers.forEach((p) => {
+        if (p === '...') {
+          buttonsHtml += `<span class="px-2 py-1 text-xs text-slate-400">...</span>`;
+        } else {
+          const isActive = p === CURRENT_PAGE;
+          buttonsHtml += `
+            <button type="button" onclick="goToPage(${p})"
+              class="min-w-[34px] px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${isActive ? 'bg-blue-600 text-white shadow-xs' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}">
+              ${p}
+            </button>
+          `;
+        }
+      });
+
+      buttonsHtml += `
+        <button type="button" ${nextDisabled ? 'disabled' : ''} onclick="goToPage(${CURRENT_PAGE + 1})"
+          class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${nextDisabled ? 'border-slate-200 text-slate-300 bg-slate-50 cursor-not-allowed' : 'border-slate-300 text-slate-700 bg-white hover:bg-slate-50 cursor-pointer'}">
+          Next →
+        </button>
+      `;
+
+      ctrlEl.innerHTML = buttonsHtml;
+    }
+
+    function simulasiDariBaris(filteredIdx) {
+      const item = FILTERED_CACHE[filteredIdx];
+      if (!item) return;
+      kirimKeSimulasi({
+        plafon: item.flapond || item.topUp || 50000000,
+        tenor: 24,
+        bunga: 22.2,
+        skemaBunga: 'Anuitas'
+      });
+    }
+
+    function exportRegisterCsv() {
+      if (!FILTERED_CACHE.length) {
+        alert('Tidak ada data untuk diekspor.');
+        return;
+      }
+      const headers = [
+        'NO', 'TGL', 'NAMA', 'ALAMAT', 'JAMINAN', 'JENIS KREDIT', 'AO', 'KONTRIBUSI',
+        'PUSAT', 'SUMBER', 'FLAPOND', 'BAKI DEBET', 'TOP UP', 'KET', 'ALASAN',
+        'SUMBER INFO', 'TGL DROPING'
+      ];
+      const lines = [headers.join(',')];
+
+      FILTERED_CACHE.forEach((r, idx) => {
+        const vals = [
+          idx + 1, r.tgl, r.nama, r.alamat, r.jaminan, r.jenisKredit, r.ao, r.kontribusi,
+          r.pusat, r.sumber, r.flapond, r.bakiDebet, r.topUp, r.ket, r.alasan,
+          r.sumberInfo, r.tglDroping
+        ].map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"');
+        lines.push(vals.join(','));
+      });
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Data_Register_Kredit.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function hitungSimulasi() {
+      const plafon = parseRibuan(document.getElementById('simPlafon').value);
+      const tenor = Math.max(1, Number(document.getElementById('simTenor').value || 1));
+      const bungaTahun = Math.max(0, Number(document.getElementById('simBunga').value || 0));
+      const skema = document.getElementById('simSkema').value;
+
+      const rBulan = (bungaTahun / 100) / 12;
+      let sisaPokok = plafon;
+      let totalBunga = 0;
+      let angsuranBulananPertama = 0;
+      const rowsHtml = [];
+
+      if (skema === 'Flat') {
+        const pokokBulan = plafon / tenor;
+        const bungaBulan = plafon * rBulan;
+        const totalAngsuran = pokokBulan + bungaBulan;
+        angsuranBulananPertama = totalAngsuran;
+
+        for (let i = 1; i <= tenor; i++) {
+          const pokokIni = (i === tenor) ? sisaPokok : pokokBulan;
+          sisaPokok = Math.max(0, sisaPokok - pokokIni);
+          totalBunga += bungaBulan;
+
+          rowsHtml.push(`
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-3.5 py-2.5 text-slate-600 font-medium whitespace-nowrap">${i}</td>
+              <td class="px-3.5 py-2.5 text-right text-slate-700 tabular-nums whitespace-nowrap">${formatRibuan(pokokIni)}</td>
+              <td class="px-3.5 py-2.5 text-right text-slate-700 tabular-nums whitespace-nowrap">${formatRibuan(bungaBulan)}</td>
+              <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 tabular-nums whitespace-nowrap">${formatRibuan(pokokIni + bungaBulan)}</td>
+              <td class="px-3.5 py-2.5 text-right text-slate-600 tabular-nums whitespace-nowrap">${formatRibuan(sisaPokok)}</td>
+            </tr>
+          `);
+        }
+      } else {
+        let anuitas = 0;
+        if (rBulan === 0) {
+          anuitas = plafon / tenor;
+        } else {
+          const faktor = Math.pow(1 + rBulan, tenor);
+          anuitas = plafon * (rBulan * faktor) / (faktor - 1);
+        }
+        angsuranBulananPertama = anuitas;
+
+        for (let i = 1; i <= tenor; i++) {
+          const bungaIni = sisaPokok * rBulan;
+          let pokokIni = anuitas - bungaIni;
+          if (i === tenor || pokokIni > sisaPokok) {
+            pokokIni = sisaPokok;
+          }
+          sisaPokok = Math.max(0, sisaPokok - pokokIni);
+          totalBunga += bungaIni;
+
+          rowsHtml.push(`
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-3.5 py-2.5 text-slate-600 font-medium whitespace-nowrap">${i}</td>
+              <td class="px-3.5 py-2.5 text-right text-slate-700 tabular-nums whitespace-nowrap">${formatRibuan(pokokIni)}</td>
+              <td class="px-3.5 py-2.5 text-right text-slate-700 tabular-nums whitespace-nowrap">${formatRibuan(bungaIni)}</td>
+              <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 tabular-nums whitespace-nowrap">${formatRibuan(pokokIni + bungaIni)}</td>
+              <td class="px-3.5 py-2.5 text-right text-slate-600 tabular-nums whitespace-nowrap">${formatRibuan(sisaPokok)}</td>
+            </tr>
+          `);
+        }
+      }
+
+      document.getElementById('simOutAngsuran').textContent = 'Rp ' + formatRibuan(angsuranBulananPertama);
+      document.getElementById('simOutBunga').textContent = 'Rp ' + formatRibuan(totalBunga);
+      document.getElementById('simOutTotal').textContent = 'Rp ' + formatRibuan(plafon + totalBunga);
+      document.getElementById('simTableBody').innerHTML = rowsHtml.join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLogoNusamba();
+
+      const today = new Date().toISOString().split('T')[0];
+      const tglEl = document.getElementById('inpTgl');
+      if (tglEl && !tglEl.value) tglEl.value = today;
+
+      bindCurrencyInput(document.getElementById('inpFlapond'));
+      bindCurrencyInput(document.getElementById('inpBakiDebet'));
+      bindCurrencyInput(document.getElementById('inpTopUp'));
+      bindCurrencyInput(document.getElementById('simPlafon'));
+
+      hitungSimulasi();
+
+      const params = new URLSearchParams(window.location.search);
+      switchPage(params.get('page') || 'home');
+    });
+  </script>
+</body>
+</html>
