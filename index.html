@@ -130,7 +130,6 @@
                 </svg>
               </div>
               <div class="relative z-10 flex-1 min-w-0">
-                <div class="text-[11px] sm:text-sm font-medium text-white/90">Menu 01</div>
                 <div class="text-lg sm:text-xl font-bold tracking-tight leading-snug">1. Input Register</div>
                 <div class="text-xs text-white/85 leading-snug mt-0.5 sm:mt-1">Catat pengajuan kredit nasabah baru</div>
               </div>
@@ -147,7 +146,6 @@
                 </svg>
               </div>
               <div class="relative z-10 flex-1 min-w-0">
-                <div class="text-[11px] sm:text-sm font-medium text-white/90">Menu 02</div>
                 <div class="text-lg sm:text-xl font-bold tracking-tight leading-snug">2. Data Register</div>
                 <div class="text-xs text-white/85 leading-snug mt-0.5 sm:mt-1">Pantau berkas, status & rekap plafon</div>
               </div>
@@ -164,7 +162,6 @@
                 </svg>
               </div>
               <div class="relative z-10 flex-1 min-w-0">
-                <div class="text-[11px] sm:text-sm font-medium text-white/90">Menu 03</div>
                 <div class="text-lg sm:text-xl font-bold tracking-tight leading-snug">3. Simulasi Kredit</div>
                 <div class="text-xs text-white/85 leading-snug mt-0.5 sm:mt-1">Hitung angsuran Flat & Anuitas</div>
               </div>
@@ -192,7 +189,7 @@
               <div>
                 <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white/85">Menu 01 • Formulir Pengajuan</div>
                 <h1 class="text-lg sm:text-2xl font-bold tracking-tight">Input Register Permohonan Kredit</h1>
-                <p class="text-xs sm:text-sm text-white/85 mt-0.5">Input data sesuai 16 kolom register ke Google Sheets.</p>
+                <p class="text-xs sm:text-sm text-white/85 mt-0.5">Input data sesuai 16 kolom register.</p>
               </div>
             </div>
 
@@ -259,10 +256,10 @@
                 class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition" />
             </div>
             <div>
-              <label for="inpPusat" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">PUSAT</label>
+              <label for="inpPusat" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">KANTOR</label>
               <select id="inpPusat" required
                 class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 outline-none transition">
-                <option value="" disabled selected>Pilih Pusat</option>
+                <option value="" disabled selected>Pilih Kantor</option>
                 <option value="KUBUTAMBAHAN">KUBUTAMBAHAN</option>
                 <option value="TEJAKULA">TEJAKULA</option>
                 <option value="SINGARAJA">SINGARAJA</option>
@@ -441,10 +438,10 @@
                 </select>
               </div>
               <div>
-                <label for="filterPusat" class="sr-only">Filter PUSAT</label>
+                <label for="filterPusat" class="sr-only">Filter Kantor</label>
                 <select id="filterPusat" onchange="onFilterChange()"
                   class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none transition">
-                  <option value="">Semua Pusat</option>
+                  <option value="">Semua Kantor</option>
                 </select>
               </div>
               <div>
@@ -507,7 +504,7 @@
                   <th class="px-3.5 py-2.5 text-left font-semibold">JENIS KREDIT</th>
                   <th class="px-3.5 py-2.5 text-left font-semibold">AO</th>
                   <th class="px-3.5 py-2.5 text-left font-semibold">KONTRIBUSI</th>
-                  <th class="px-3.5 py-2.5 text-left font-semibold">PUSAT</th>
+                  <th class="px-3.5 py-2.5 text-left font-semibold">KANTOR</th>
                   <th class="px-3.5 py-2.5 text-left font-semibold">SUMBER</th>
                   <th class="px-3.5 py-2.5 text-right font-semibold">FLAPOND</th>
                   <th class="px-3.5 py-2.5 text-right font-semibold">BAKI DEBET</th>
@@ -637,7 +634,7 @@
   </main>
 
   <footer id="appFooter" class="hidden border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-    Sistem Registrasi Kredit • Terintegrasi dengan Google Sheets & Google Apps Script API
+    Ega Darma • Sistem Registrasi Kredit
   </footer>
 
   <script>
@@ -645,7 +642,7 @@
      * Isi API_ENDPOINT_URL dengan URL Web App Google Apps Script (/exec).
      * Isi API_KEY jika Anda mengisi konstanta API_KEY yang sama di Code.gs.
      */
-    const API_ENDPOINT_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec';
+    const API_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbx6QKHEcedWU5j0Z28xIMlreZAyQdFmcUAjeCMU9A9PdrC9tU7tYYg-2z75W_S7rQx0/exec';
     const API_KEY = '';
 
     /**
