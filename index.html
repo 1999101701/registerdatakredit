@@ -131,7 +131,7 @@
                 </svg>
               </div>
               <div class="relative z-10 flex-1 min-w-0">
-                
+                <div class="text-xs sm:text-sm font-medium text-white/90">Menu 01</div>
                 <div class="text-xl font-bold tracking-tight leading-snug">1. Input Register</div>
                 <div class="text-xs sm:text-sm text-white/85 leading-snug mt-0.5 sm:mt-1">Catat pengajuan kredit nasabah baru</div>
               </div>
@@ -148,7 +148,7 @@
                 </svg>
               </div>
               <div class="relative z-10 flex-1 min-w-0">
-               
+                <div class="text-xs sm:text-sm font-medium text-white/90">Menu 02</div>
                 <div class="text-xl font-bold tracking-tight leading-snug">2. Data Register</div>
                 <div class="text-xs sm:text-sm text-white/85 leading-snug mt-0.5 sm:mt-1">Pantau berkas, status & rekap plafon</div>
               </div>
@@ -165,7 +165,7 @@
                 </svg>
               </div>
               <div class="relative z-10 flex-1 min-w-0">
-                
+                <div class="text-xs sm:text-sm font-medium text-white/90">Menu 03</div>
                 <div class="text-xl font-bold tracking-tight leading-snug">3. Simulasi Kredit</div>
                 <div class="text-xs sm:text-sm text-white/85 leading-snug mt-0.5 sm:mt-1">Hitung angsuran Flat & Anuitas</div>
               </div>
@@ -356,6 +356,7 @@
           </div>
 
           <div id="inputAlert" class="hidden rounded-2xl px-4 py-3 text-sm font-medium"></div>
+
           <div class="pt-4 border-t border-slate-100 flex justify-center sm:justify-end">
             <button type="button" onclick="switchPage('home')"
               class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-sm font-semibold transition cursor-pointer">
@@ -648,17 +649,65 @@
 
   </main>
 
+  <!-- Modal Edit Terbatas: Hanya KET, ALASAN, TGL DROPING -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-white/80">Edit Status Register</div>
+          <h2 id="editModalTitle" class="text-base font-bold">Nasabah</h2>
+        </div>
+        <button type="button" onclick="closeEditModal()" class="text-white/80 hover:text-white text-lg font-bold px-2 cursor-pointer">×</button>
+      </div>
+
+      <form id="formEditStatus" onsubmit="submitEditStatus(event)" class="p-5 space-y-4">
+        <input type="hidden" id="editRowNumber" />
+        <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600 flex justify-between gap-2">
+          <span id="editMetaTgl">TGL: -</span>
+          <span id="editMetaFlapond" class="font-semibold text-slate-800">Flapond: Rp 0</span>
+        </div>
+
+        <div>
+          <label for="editKet" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">KET</label>
+          <select id="editKet" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none">
+            <option value="ACC">ACC</option>
+            <option value="BATAL">BATAL</option>
+            <option value="PROSES">PROSES</option>
+            <option value="TOLAK">TOLAK</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="editAlasan" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">ALASAN</label>
+          <input id="editAlasan" type="text" placeholder="Alasan perubahan status" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none" />
+        </div>
+
+        <div>
+          <label for="editTglDroping" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">TGL DROPING</label>
+          <input id="editTglDroping" type="date" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none" />
+        </div>
+
+        <div id="editAlert" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium"></div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Batal</button>
+          <button type="submit" id="btnSimpanEdit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer id="appFooter" class="hidden border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-    Ega Darma • Sistem Registrasi Kredit
+   Ega Darma  • Sistem Registrasi Kredit
   </footer>
 
   <script>
-    const API_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbwxYf8xVQjcy2_qfHIO_LPjXRf8gMorcvTdkw8g69eMQZfDzFKKsoEx8M2aPV8BuTH8/exec';
+    const API_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbx7UHivEA86sfJ9C2Ez42yznUMHpedgKVuz8nq3vRrcLnrvSZchEaWilczL4rVOZFg3/exec';
     const API_KEY = '';
     const LOGO_NUSAMBA_URL = 'https://drive.google.com/file/d/1vSeZyQMiBeI6ozpR_RtnVm7hdYQuz_rZ/view?usp=drive_link';
 
     const CACHE_TTL_MS = 5 * 60 * 1000;
-    const REGISTER_CACHE_KEY = 'nusamba_register_cache_v3';
+    const REGISTER_CACHE_KEY = 'nusamba_register_cache_v4';
 
     let REGISTER_CACHE = [];
     let FILTERED_CACHE = [];
@@ -833,6 +882,24 @@
       const json = await resp.json();
       if (!json || json.ok === false) {
         throw new Error((json && json.message) || 'Gagal menyimpan data ke server.');
+      }
+      return json;
+    }
+
+    async function apiUpdateRegisterStatus(payload) {
+      ensureApiConfigured_();
+      const resp = await fetch(API_ENDPOINT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'update',
+          key: API_KEY,
+          payload: payload
+        })
+      });
+      const json = await resp.json();
+      if (!json || json.ok === false) {
+        throw new Error((json && json.message) || 'Gagal memperbarui data di server.');
       }
       return json;
     }
@@ -1028,7 +1095,7 @@
       if (jenisSet.includes(prevJenis)) jenisSel.value = prevJenis;
       if (pusatSet.includes(prevPusat)) pusatSel.value = prevPusat;
     }
-    
+
     function sortLatestFirst_(rows) {
       return (Array.isArray(rows) ? rows : [])
         .map((item, idx) => ({
@@ -1039,9 +1106,9 @@
           const da = normalizeDateStr(a.tgl);
           const db = normalizeDateStr(b.tgl);
           if (da !== db) {
-            return db.localeCompare(da); // Tanggal terbaru di atas
+            return db.localeCompare(da);
           }
-          return (b._rowOrder || 0) - (a._rowOrder || 0); // Input/baris paling bawah di sheet naik ke atas
+          return (b._rowOrder || 0) - (a._rowOrder || 0);
         });
     }
 
@@ -1063,7 +1130,7 @@
       if (cached && cached.length) {
         applyLoadedRowsToView_(cached);
       } else {
-        tbody.innerHTML = '<tr><td colspan="18" class="px-4 py-8 text-center text-slate-400">Memuat data dari Google Sheets...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="18" class="px-4 py-8 text-center text-slate-400">Memuat data...</td></tr>';
       }
 
       try {
@@ -1212,10 +1279,16 @@
             <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.sumberInfo)}</td>
             <td class="px-3.5 py-2.5 text-slate-600 whitespace-nowrap">${escapeHtml(item.tglDroping)}</td>
             <td class="px-3.5 py-2.5 text-center whitespace-nowrap">
-              <button type="button" onclick="simulasiDariBaris(${globalIdx})"
-                class="px-3 py-1 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition cursor-pointer">
-                Simulasi
-              </button>
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="editDariBaris(${globalIdx})"
+                  class="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold transition cursor-pointer">
+                  Edit
+                </button>
+                <button type="button" onclick="simulasiDariBaris(${globalIdx})"
+                  class="px-2.5 py-1 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition cursor-pointer">
+                  Simulasi
+                </button>
+              </div>
             </td>
           </tr>
         `;
@@ -1264,6 +1337,62 @@
       `;
 
       ctrlEl.innerHTML = buttonsHtml;
+    }
+
+    function editDariBaris(filteredIdx) {
+      const item = FILTERED_CACHE[filteredIdx];
+      if (!item) return;
+
+      document.getElementById('editRowNumber').value = item._rowNumber || '';
+      document.getElementById('editModalTitle').textContent = item.nama || 'Data Register';
+      document.getElementById('editMetaTgl').textContent = 'TGL: ' + (item.tgl || '-');
+      document.getElementById('editMetaFlapond').textContent = 'Flapond: Rp ' + formatRibuan(item.flapond);
+      document.getElementById('editKet').value = item.ket || 'PROSES';
+      document.getElementById('editAlasan').value = item.alasan || '';
+      document.getElementById('editTglDroping').value = normalizeDateStr(item.tglDroping);
+
+      const alertEl = document.getElementById('editAlert');
+      alertEl.className = 'hidden rounded-xl px-3.5 py-2.5 text-xs font-medium';
+
+      const modal = document.getElementById('editModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      const modal = document.getElementById('editModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function submitEditStatus(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSimpanEdit');
+      const alertEl = document.getElementById('editAlert');
+
+      const payload = {
+        rowNumber: Number(document.getElementById('editRowNumber').value),
+        ket: document.getElementById('editKet').value,
+        alasan: document.getElementById('editAlasan').value,
+        tglDroping: document.getElementById('editTglDroping').value
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      alertEl.className = 'hidden rounded-xl px-3.5 py-2.5 text-xs font-medium';
+
+      try {
+        await apiUpdateRegisterStatus(payload);
+        clearSessionCache_();
+        closeEditModal();
+        await loadRegisterData(true);
+      } catch (err) {
+        alertEl.className = 'rounded-xl px-3.5 py-2.5 text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200';
+        alertEl.textContent = err && err.message ? err.message : 'Gagal menyimpan perubahan.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Perubahan';
+      }
     }
 
     function simulasiDariBaris(filteredIdx) {
